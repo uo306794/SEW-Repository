@@ -30,15 +30,15 @@
     </referencias>
 
     <fotografias>
-        <fotografia>final.jpg</fotografia>
+        <fotografia>multimedia/final.jpg</fotografia>
     </fotografias>
 
     <videos>
-        <video>Recursos/final.mp4</video>
+        <video>multimedia/final.mp4</video>
     </videos>
 
     <sonidos>
-        <sonido>Recursos/podcast.mp3</sonido>
+        <sonido>multimedia/podcast.mp3</sonido>
     </sonidos>
 
     <coordenadasInicio>

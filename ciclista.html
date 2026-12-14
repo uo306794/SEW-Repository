@@ -17,6 +17,9 @@
     <!--Enlace a las hojas de estilo-->
     <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
     <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
 </head>
 
 <body>
@@ -25,17 +28,33 @@
         <h1><a href="index.html" title="Página principal de LaVuelta2026">
                 LaVuelta2026
             </a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
         <nav>
-            <a href="inicio.html" title="inicio info">Inicio</a>
+            <a href="index.html" title="inicio info">Inicio</a>
             <a href="ciclista.html" title="Información del ciclista" aria-current="page">Ciclista</a>
             <a href="equipo.html" title="Información del equipo">Equipo</a>
             <a href="etapa.html" title="Información de la etapa">Etapa</a>
             <a href="meteorologia.html" title="Información de la meteorología">Meteorología</a>
-            <a href="clasificaciones.html" title="Información de las clasificaciones">Clasificaciones</a>
+            <a href="clasificaciones.php" title="Información de las clasificaciones">Clasificaciones</a>
             <a href="juegos.html" title="Juegos">Juegos</a>
             <a href="ayuda.html" title="Ayuda">Ayuda</a>
         </nav>
     </header>
+
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda">
+                <img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" />
+            </label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar..." />
+        </search>
+
+        <a href="php/admin.php" title="Zona de administración">
+            <img src="multimedia/admin.png" alt="icono admin" width="16" height="16" />
+            Admin
+        </a>
+    </div>
 
     <nav aria-label="migas">
         <ol>
@@ -53,11 +72,11 @@
         <section>
             <h3>Datos personales</h3>
             <ul>
-                <li>Nombre completo: Lennard Kämna</li>
-                <li>Fecha de nacimiento: 09/09/1996</li>
-                <li>País de nacimiento: Alemania</li>
-                <li>Equipo: Lidl - Trek</li>
-                <li>Dorsal: 83</li>
+                <li>Lennard Kämna</li>
+                <li>09/09/1996</li>
+                <li>Alemania</li>
+                <li>Lidl - Trek</li>
+                <li>83</li>
             </ul>
         </section>
 
@@ -95,27 +114,27 @@
                 <tbody>
                     <tr>
                         <td>Carreras</td>
-                        <td>tbd</td>
+                        <td>8</td>
                     </tr>
                     <tr>
                         <td>Victorias</td>
-                        <td>tbd</td>
+                        <td>9</td>
                     </tr>
                     <tr>
                         <td>Podios</td>
-                        <td>tbd</td>
+                        <td>37</td>
                     </tr>
                     <tr>
                         <td>Maillots</td>
-                        <td>tbd</td>
+                        <td>1</td>
                     </tr>
                     <tr>
                         <td>Equipos</td>
-                        <td>tbd</td>
+                        <td>4</td>
                     </tr>
                     <tr>
                         <td>Etapas</td>
-                        <td>tbd</td>
+                        <td>8</td>
                     </tr>
                 </tbody>
             </table>

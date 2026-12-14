@@ -1,3 +1,4 @@
+
 /* ***************************************/
 /*           LaVuelta2026                */
 /*          Estilos layout               */
@@ -10,13 +11,74 @@
 /* ***************************************/
 
 
-/* Especificidad: 005 */
-main:has(picture) > section:has(ul) > ul {
-    list-style: none;
+/* Especificidad: 002 */
+main:has(picture) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
 }
 
 /* Especificidad: 003 */
-main > section:has(video) {
+main:has(picture)>h2 {
+    flex-basis: 100%;
+}
+
+/* Especificidad: 023 */
+main:has(picture)>section:has(ul) {
+    display: contents;
+}
+
+/* Especificidad: 004 */
+main:has(picture)>section:has(ul)>h3 {
+    flex-basis: 100%;
+}
+
+/* Especificidad: 004 */
+main:has(picture)>section:has(ul)>ul {
+    order: 2;
+    flex: 1 1 300px;
+}
+
+/* Especificidad: 002 */
+main:has(picture)>picture {
+    order: 1;
+    flex: 0 1 300px;
+}
+
+/* Especificidad: 013 */
+main:has(picture)>section:not(:has(ul)) {
+    flex-basis: 100%;
+    order: 3;
+}
+
+
+/* Especificidad: 001 */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+}
+
+/* Especificidad: 001 */
+footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Especificidad: 002 */
+footer>address {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+}
+
+
+/* Especificidad: 003 */
+main>section:has(video) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -24,7 +86,7 @@ main > section:has(video) {
 
 
 /* Especificidad: 004 */
-main > section:has(article + article) {
+main>section:has(article + article) {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     justify-items: center;
@@ -33,6 +95,139 @@ main > section:has(article + article) {
 }
 
 /* Especificidad: 005 */
-main > section:has(article + article) > h2 {
+main>section:has(article + article)>h2 {
     grid-column: 1 / -1;
+}
+
+
+/* Especificidad: 002 */
+header>button {
+    display: none;
+}
+
+/* Adaptación para tabletas */
+@media screen and (max-width: 1024px) {
+
+    /* Especificidad: 001, 002 */
+    header,
+    div:has(search) {
+        flex-direction: column;
+        align-items: center;
+        justify-self: stretch;
+    }
+
+    /* Especificidad: 002 */
+    header>button {
+        display: block;
+        margin-bottom: 1em;
+    }
+
+    /* Especificidad: 002 */
+    header>nav {
+        display: none;
+    }
+}
+
+/* Adaptación para móviles */
+@media screen and (max-width: 768px) {
+
+    /* Especificidad: 001, 002 */
+    header,
+    div:has(search) {
+        flex-direction: column;
+        align-items: center;
+        justify-self: stretch;
+    }
+
+    /* Especificidad: 002 */
+    header>button {
+        display: block;
+        margin-bottom: 1em;
+    }
+
+    /* Especificidad: 002 */
+    header>nav {
+        display: none;
+    }
+}
+
+/* Menú en estado abierto */
+
+/* Especificidad: 012 */
+nav.abierto {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+
+/* Especificidad: 001 */
+body {
+    display: grid;
+    grid-template-areas:
+        "cabecera"
+        "herramientas"
+        "migas"
+        "contenido"
+        "pie";
+    grid-template-rows: auto auto auto 1fr auto;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Especificidad: 001 */
+header {
+    grid-area: cabecera;
+}
+
+/* Especificidad: 011 */
+nav[aria-label="migas"] {
+    grid-area: migas;
+}
+
+/* Especificidad: 001 */
+main {
+    grid-area: contenido;
+    margin: 10px;
+}
+
+/* Especificidad: 001 */
+footer {
+    grid-area: pie;
+}
+
+
+/* Herramientas: agrupa el Buscador y el enlace Admin */
+/* Especificidad: 002 */
+div:has(search) {
+    grid-area: herramientas;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1em;
+    justify-self: end;
+    margin: 0.5em 1em;
+}
+
+/* Especificidad: 001 */
+search {
+    border: 1px solid var(--color-secundario);
+}
+
+
+/* Mapa dinámico */
+/* Especificidad: 100 */
+#mapa {
+    width: 100%;
+    height: 450px;
+    margin: 1em auto;
+}
+
+/* Especificidad: 103 */
+@media screen and (max-width: 768px) {
+    main > section > div#mapa {
+        width: 100%;
+        height: 350px;
+        margin: 0.5em auto;
+    }
 }

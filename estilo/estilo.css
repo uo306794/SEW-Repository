@@ -1,3 +1,4 @@
+
 /* ***************************************/
 /*             LaVuelta2026              */
 /*          Estilos generales            */
@@ -24,7 +25,7 @@ Colores seleccionados:
 Análisis de contraste:
 
 Color principal:
-    - Contraste de 4.86:1 con color secundario 
+    - Contraste de 4.86:1 con color secundario
     - Contraste de 2.03:1 con color blanco
     - Contraste de 10.31:1 con color negro
 
@@ -34,7 +35,7 @@ Color secundario:
     - Contraste de 2.12:1 con color negro
 */
 
-/*Especificidad 010*/
+/* Especificidad: 010 */
 :root {
     --color-principal: #F49CBB;
     --color-secundario: #880D1E;
@@ -42,35 +43,37 @@ Color secundario:
     --color-negro: #000000;
 }
 
-/*Especificidad 001*/
+/* Especificidad: 001 */
 body {
     font-family: Arial, Helvetica, sans-serif;
     background-color: var(--color-blanco);
     color: var(--color-negro);
 }
 
-/*Especificidad 001, 001*/
+/* Especificidad: 001, 001 */
 header,
 footer {
     background-color: var(--color-principal);
     color: var(--color-negro);
 }
 
-/* Especificidad 002, 002 */
+/* Especificidad: 002, 002 */
 header a,
 footer a {
-    color: var(--color-secundario);    /*ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
+    color: var(--color-secundario);
+    /* ADVERTENCIA: color de fondo heredado de header y footer: --color-principal */
     text-decoration-line: none;
 }
 
-/*Especificidad 001, 001, 001*/
+/* Especificidad: 001, 001, 001 */
 h1,
 h2,
 h3 {
-    color: var(--color-secundario);    /*ADVERTENCIA: color de fondo heredado de header y footer --color-blanco */
+    color: var(--color-secundario);
+    /* ADVERTENCIA: color de fondo heredado del elemento padre */
 }
 
-/*Especificidad 012*/
+/* Especificidad: 012 */
 nav a[aria-current="page"] {
     background-color: var(--color-secundario);
     color: var(--color-blanco);
@@ -94,140 +97,45 @@ nav[aria-label="migas"]>ol>li:last-child {
 }
 
 
-/* Tarea 6.3 */
+/* Tarea 6.3: estilos de la información de ciudad */
 
-/* Especificidad: 002 */
-main:has(picture) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-}
-
-/* Especificidad: 003 */
-main:has(picture) > h2 {
-    flex-basis: 100%;
-}
-
-/* Especificidad: 023 */
-main:has(picture) > section:has(ul) {
-    display: contents;
-}
-
-/* Especificidad: 004 */
-main:has(picture) > section:has(ul) > h3 {
-    flex-basis: 100%;
-}
-
-/* Especificidad: 004 */
-main:has(picture) > section:has(ul) > ul {
+/* Especificidad: 005 */
+main:has(picture)>section:has(ul)>ul {
     list-style: none;
-    order: 2;
-    flex: 1 1 300px;
-}
-
-/* Especificidad: 002 */
-main:has(picture) > picture {
-    order: 1;
-    flex: 0 1 300px;
-}
-
-/* Especificidad: 013 */
-main:has(picture) > section:not(:has(ul)) {
-    flex-basis: 100%;
-    order: 3;
 }
 
 /* Especificidad: 023 */
-main:has(picture) > section:has(ul) > ul > li:first-child {
+main:has(picture)>section:has(ul)>ul>li:first-child {
     font-size: 1.2em;
     font-weight: bold;
 }
 
 /* Especificidad: 023 */
-main:has(picture) > section:has(ul) > ul > li:nth-child(3) {
+main:has(picture)>section:has(ul)>ul>li:nth-child(3) {
     font-size: 1.2em;
     font-weight: normal;
 }
 
 /* Especificidad: 023 */
-main:has(picture) > section:has(ul) > ul > li:nth-child(4) {
+main:has(picture)>section:has(ul)>ul>li:nth-child(4) {
     font-weight: bold;
 }
 
 
-/* Tarea 7: Distribución de cabecera y pie mediante Flexbox */
+/* Adaptación de imágenes en móviles */
 
-/* Especificidad: 001 */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-/* Especificidad: 001 */
-footer {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Especificidad: 002 */
-footer > address {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.3em;
-}
-
-
-
-/* Tarea 9.1: Adaptación para tabletas (1024px) */
-@media screen and (max-width: 1024px) {
-
-    /* Especificidad: 001 */
-    header {
-        flex-direction: column;
-    }
-
-    /* Especificidad: 002 */
-    header > nav {
-        display: flex;
-        justify-content: space-around;
-        flex-wrap: wrap;
-        width: 100%;
-    }
-
-    /* Especificidad: 004 */
-    main > section:has(article + article) {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    /* Especificidad: 012 */
-    nav[aria-label="migas"] {
-        display: none;
-    }
-
-    /* Especificidad: 001, 001 */
-    video,
-    audio {
-        max-width: 100%;
-    }
-}
-
-
-
-/* Tarea 9.2: Adaptación para dispositivos móviles (768px) */
+/* Especificidad: 003 */
 @media screen and (max-width: 768px) {
-
-    /* Especificidad: 002 */
-    header > nav {
-        flex-direction: column;
-        align-items: center;
+    article h2+img {
+        width: 100%;
+        height: auto;
     }
+}
 
-    /* Especificidad: 004 */
-    main > section:has(article + article) {
-        grid-template-columns: repeat(1, 1fr); /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr)*/
-    }
+
+/* Estilos del buscador */
+
+/* Especificidad: 011 */
+input[type="search"] {
+    border: none;
 }
