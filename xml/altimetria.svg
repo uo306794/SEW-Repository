@@ -1,28 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg"
-  version="1.1"
-  viewBox="0 0 500 350"
-  width="640"
-  height="448">
-  <polyline
-    points="30.0,197.0 38.6,20.0 47.3,122.5 55.9,197.0 64.5,110.5 73.1,44.6 81.8,187.0 90.4,167.6 99.0,167.0 107.6,164.4 116.3,136.3 124.9,148.1 133.5,160.4 142.2,141.2 150.8,140.6 159.4,135.1 168.0,122.8 176.7,109.5 185.3,87.0 193.9,72.9 202.5,36.5 211.2,30.1 219.8,24.4 228.4,20.5 237.1,42.1 245.7,83.3 254.3,86.2 262.9,86.2 271.6,90.6 280.2,134.9 288.8,140.4 297.5,122.6 306.1,198.0 314.7,199.0 323.3,187.1 332.0,118.7 340.6,109.6 349.2,158.9 357.8,194.4 366.5,200.0 375.1,198.6 383.7,190.8 392.4,95.7 401.0,47.5 409.6,84.3 418.2,147.5 426.9,193.5 435.5,194.6 444.1,197.0 452.7,196.6 461.4,196.1 470.0,194.4 470.0,200.0 30.0,200.0 30.0,197.0"
-    stroke="red" stroke-width="3" fill="none" />
-  <text x="30.0" y="210.0" font-family="sans-serif" font-size="12" transform="rotate(90 30.0 210.0)">
-    Inicio</text>
-  <text x="81.8" y="210.0" font-family="sans-serif" font-size="12" transform="rotate(90 81.8 210.0)">
-    Alcossebre</text>
-  <text x="99.0" y="210.0" font-family="sans-serif" font-size="12" transform="rotate(90 99.0 210.0)">Álcala
-    de Xivert</text>
-  <text x="159.4" y="210.0" font-family="sans-serif" font-size="12"
-    transform="rotate(90 159.4 210.0)">La Torre d'en Doménec</text>
-  <text x="280.2" y="210.0" font-family="sans-serif" font-size="12"
-    transform="rotate(90 280.2 210.0)">Benlloc</text>
-  <text x="297.5" y="210.0" font-family="sans-serif" font-size="12"
-    transform="rotate(90 297.5 210.0)">Puerto de Cabanes</text>
-  <text x="401.0" y="210.0" font-family="sans-serif" font-size="12"
-    transform="rotate(90 401.0 210.0)">Puerto el Bartolo</text>
-  <text x="461.4" y="210.0" font-family="sans-serif" font-size="12"
-    transform="rotate(90 461.4 210.0)">Castelló</text>
-  <text x="470.0" y="210.0" font-family="sans-serif" font-size="12"
-    transform="rotate(90 470.0 210.0)">Final</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" 
+width="1400" height="650" viewBox="0 0 1400 650">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#222">
+<line x1="75.0" y1="545.0" x2="1370.0" y2="545.0" stroke="#d5d5d5" stroke-dasharray="5,5"/>
+<text x="63" y="549.0" text-anchor="end" font-size="12">0 m</text>
+<line x1="75.0" y1="507.8" x2="1370.0" y2="507.8" stroke="#d5d5d5" stroke-dasharray="5,5"/>
+<text x="63" y="511.8" text-anchor="end" font-size="12">100 m</text>
+<line x1="75.0" y1="470.6" x2="1370.0" y2="470.6" stroke="#d5d5d5" stroke-dasharray="5,5"/>
+<text x="63" y="474.6" text-anchor="end" font-size="12">200 m</text>
+<line x1="75.0" y1="433.3" x2="1370.0" y2="433.3" stroke="#d5d5d5" stroke-dasharray="5,5"/>
+<text x="63" y="437.3" text-anchor="end" font-size="12">300 m</text>
+<line x1="75.0" y1="396.1" x2="1370.0" y2="396.1" stroke="#d5d5d5" stroke-dasharray="5,5"/>
+<text x="63" y="400.1" text-anchor="end" font-size="12">400 m</text>
+<line x1="75.0" y1="358.9" x2="1370.0" y2="358.9" stroke="#d5d5d5" stroke-dasharray="5,5"/>
+<text x="63" y="362.9" text-anchor="end" font-size="12">500 m</text>
+<line x1="75.0" y1="321.7" x2="1370.0" y2="321.7" stroke="#d5d5d5" stroke-dasharray="5,5"/>
+<text x="63" y="325.7" text-anchor="end" font-size="12">600 m</text>
+<line x1="75.0" y1="284.4" x2="1370.0" y2="284.4" stroke="#d5d5d5" stroke-dasharray="5,5"/>
+<text x="63" y="288.4" text-anchor="end" font-size="12">700 m</text>
+<line x1="75.0" y1="247.2" x2="1370.0" y2="247.2" stroke="#d5d5d5" stroke-dasharray="5,5"/>
+<text x="63" y="251.2" text-anchor="end" font-size="12">800 m</text>
+<line x1="75.0" y1="210.0" x2="1370.0" y2="210.0" stroke="#d5d5d5" stroke-dasharray="5,5"/>
+<text x="63" y="214.0" text-anchor="end" font-size="12">900 m</text>
+<line x1="75.0" y1="210" x2="75.0" y2="545.0" stroke="#eeeeee"/>
+<text x="75.0" y="567.0" text-anchor="middle" font-size="11">0</text>
+<line x1="147.8" y1="210" x2="147.8" y2="545.0" stroke="#eeeeee"/>
+<text x="147.8" y="567.0" text-anchor="middle" font-size="11">10</text>
+<line x1="220.5" y1="210" x2="220.5" y2="545.0" stroke="#eeeeee"/>
+<text x="220.5" y="567.0" text-anchor="middle" font-size="11">20</text>
+<line x1="293.3" y1="210" x2="293.3" y2="545.0" stroke="#eeeeee"/>
+<text x="293.3" y="567.0" text-anchor="middle" font-size="11">30</text>
+<line x1="366.0" y1="210" x2="366.0" y2="545.0" stroke="#eeeeee"/>
+<text x="366.0" y="567.0" text-anchor="middle" font-size="11">40</text>
+<line x1="438.8" y1="210" x2="438.8" y2="545.0" stroke="#eeeeee"/>
+<text x="438.8" y="567.0" text-anchor="middle" font-size="11">50</text>
+<line x1="511.5" y1="210" x2="511.5" y2="545.0" stroke="#eeeeee"/>
+<text x="511.5" y="567.0" text-anchor="middle" font-size="11">60</text>
+<line x1="584.3" y1="210" x2="584.3" y2="545.0" stroke="#eeeeee"/>
+<text x="584.3" y="567.0" text-anchor="middle" font-size="11">70</text>
+<line x1="657.0" y1="210" x2="657.0" y2="545.0" stroke="#eeeeee"/>
+<text x="657.0" y="567.0" text-anchor="middle" font-size="11">80</text>
+<line x1="729.8" y1="210" x2="729.8" y2="545.0" stroke="#eeeeee"/>
+<text x="729.8" y="567.0" text-anchor="middle" font-size="11">90</text>
+<line x1="802.5" y1="210" x2="802.5" y2="545.0" stroke="#eeeeee"/>
+<text x="802.5" y="567.0" text-anchor="middle" font-size="11">100</text>
+<line x1="875.3" y1="210" x2="875.3" y2="545.0" stroke="#eeeeee"/>
+<text x="875.3" y="567.0" text-anchor="middle" font-size="11">110</text>
+<line x1="948.0" y1="210" x2="948.0" y2="545.0" stroke="#eeeeee"/>
+<text x="948.0" y="567.0" text-anchor="middle" font-size="11">120</text>
+<line x1="1020.8" y1="210" x2="1020.8" y2="545.0" stroke="#eeeeee"/>
+<text x="1020.8" y="567.0" text-anchor="middle" font-size="11">130</text>
+<line x1="1093.5" y1="210" x2="1093.5" y2="545.0" stroke="#eeeeee"/>
+<text x="1093.5" y="567.0" text-anchor="middle" font-size="11">140</text>
+<line x1="1166.3" y1="210" x2="1166.3" y2="545.0" stroke="#eeeeee"/>
+<text x="1166.3" y="567.0" text-anchor="middle" font-size="11">150</text>
+<line x1="1239.0" y1="210" x2="1239.0" y2="545.0" stroke="#eeeeee"/>
+<text x="1239.0" y="567.0" text-anchor="middle" font-size="11">160</text>
+<line x1="1311.8" y1="210" x2="1311.8" y2="545.0" stroke="#eeeeee"/>
+<text x="1311.8" y="567.0" text-anchor="middle" font-size="11">170</text>
+<text x="1370.0" y="567.0" text-anchor="middle" font-size="11">178</text>
+<text x="722.5" y="588.0" text-anchor="middle" font-size="12">Distancia (km)</text>
+<polyline points="75.0,522.1 125.6,488.2 127.2,487.1 133.3,482.6 161.6,433.6 218.3,454.1 241.6,475.6 288.2,442.2 289.6,441.1 296.9,431.5 307.8,410.0 321.6,386.9 332.5,347.7 344.9,323.0 366.7,259.6 388.6,248.5 392.9,238.6 400.2,231.8 425.7,269.4 447.5,341.2 475.9,346.2 523.9,346.2 614.8,353.9 652.7,431.1 710.9,440.8 785.1,409.7 853.5,541.2 933.5,542.8 962.6,522.2 999.0,403.0 1013.5,387.0 1042.6,473.0 1079.0,534.8 1093.5,544.6 1137.2,542.3 1151.7,528.6 1202.7,362.9 1217.2,278.8 1231.8,342.9 1268.1,453.1 1304.5,533.2 1333.6,535.2 1355.4,539.4 1370.0,538.8 1370.0,545.0 75.0,545.0" fill="#e74c3c" fill-opacity="0.72" stroke="#c62828" stroke-width="2.5"/>
+<text x="75.0" y="198" font-size="14" font-weight="bold">Alcosebre</text>
+<text x="1370.0" y="198" text-anchor="end" font-size="14" font-weight="bold">Castelló</text>
+<line x1="369.6" y1="205" x2="369.6" y2="230.8" stroke="#777" stroke-dasharray="3,3"/>
+<image x="354.6" y="168" width="30" height="30" href="../multimedia/iconosAltimetria/summit-2.svg" xlink:href="../multimedia/iconosAltimetria/summit-2.svg"/>
+<text x="369.6" y="160" font-size="12" text-anchor="start" transform="rotate(-90 369.6 160)">Puerto de la Serratella / 844 m</text>
+<line x1="556.6" y1="205" x2="556.6" y2="409.5" stroke="#777" stroke-dasharray="3,3"/>
+<image x="541.6" y="168" width="30" height="30" href="../multimedia/iconosAltimetria/summit-3.svg" xlink:href="../multimedia/iconosAltimetria/summit-3.svg"/>
+<text x="556.6" y="160" font-size="12" text-anchor="start" transform="rotate(-90 556.6 160)">Coll de la Bandereta / 364 m</text>
+<line x1="948.8" y1="205" x2="948.8" y2="539.4" stroke="#777" stroke-dasharray="3,3"/>
+<image x="933.8" y="168" width="30" height="30" href="../multimedia/iconosAltimetria/sprint.svg" xlink:href="../multimedia/iconosAltimetria/sprint.svg"/>
+<text x="948.8" y="160" font-size="12" text-anchor="start" transform="rotate(-90 948.8 160)">Sprint intermedio / 15 m</text>
+<line x1="1013.5" y1="205" x2="1013.5" y2="388.7" stroke="#777" stroke-dasharray="3,3"/>
+<image x="998.5" y="168" width="30" height="30" href="../multimedia/iconosAltimetria/summit-2.svg" xlink:href="../multimedia/iconosAltimetria/summit-2.svg"/>
+<text x="1013.5" y="160" font-size="12" text-anchor="start" transform="rotate(-90 1013.5 160)">Alto del Desierto de las Palmas / 420 m</text>
+<line x1="1217.2" y1="205" x2="1217.2" y2="273.6" stroke="#777" stroke-dasharray="3,3"/>
+<image x="1202.2" y="168" width="30" height="30" href="../multimedia/iconosAltimetria/summit-1.svg" xlink:href="../multimedia/iconosAltimetria/summit-1.svg"/>
+<text x="1217.2" y="160" font-size="12" text-anchor="start" transform="rotate(-90 1217.2 160)">Puerto El Bartolo / 729 m</text>
+<line x1="75.0" y1="210" x2="75.0" y2="522.1" stroke="#999" stroke-dasharray="2,4"/>
+<text x="75.0" y="160" font-size="11" text-anchor="start" transform="rotate(-90 75.0 160)">Alcossebre / 61.65 m</text>
+<line x1="127.2" y1="210" x2="127.2" y2="487.1" stroke="#999" stroke-dasharray="2,4"/>
+<text x="127.2" y="160" font-size="11" text-anchor="start" transform="rotate(-90 127.2 160)">Álcala de Xivert / 155.65 m</text>
+<line x1="296.9" y1="210" x2="296.9" y2="431.5" stroke="#999" stroke-dasharray="2,4"/>
+<text x="296.9" y="160" font-size="11" text-anchor="start" transform="rotate(-90 296.9 160)">La Torre d&#x27;en Doménec / 304.9 m</text>
+<line x1="652.7" y1="210" x2="652.7" y2="431.1" stroke="#999" stroke-dasharray="2,4"/>
+<text x="652.7" y="160" font-size="11" text-anchor="start" transform="rotate(-90 652.7 160)">Benlloc / 306.09 m</text>
+<line x1="785.1" y1="210" x2="785.1" y2="409.7" stroke="#999" stroke-dasharray="2,4"/>
+<text x="785.1" y="160" font-size="11" text-anchor="start" transform="rotate(-90 785.1 160)">Puerto de Cabanes / 363.57 m</text>
+<text x="700.0" y="632" text-anchor="middle" font-size="16" font-weight="bold">Desnivel positivo: 3080 m</text>
+</g>
 </svg>

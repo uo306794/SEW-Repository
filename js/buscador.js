@@ -90,6 +90,17 @@ class Buscador {
                     return marca;
                 }));
             });
+            // Saltar a la primera coincidencia
+            const primerResultado = document.querySelector("mark");
+
+            if (primerResultado) {
+                primerResultado.scrollIntoView({
+                    behavior: "instant",
+                    block: "center"
+                });
+            } else {
+                alert("Ningún resultado encontrado");
+            }
         }
     }
 }

@@ -1,139 +1,206 @@
 import xml.etree.ElementTree as ET
 import sys
+import os
+from html import escape
+
 
 class Xml2Altimetria:
-    """
-    Clase para generar un SVG simplificado de altimetría
-    con una polínea roja y nombres verticales.
-    """
+    """Genera el perfil de altimetría de una etapa a partir de etapaEsquema.xml."""
 
     def __init__(self, entrada_xml, salida_svg):
         self.entrada_xml = entrada_xml
         self.salida_svg = salida_svg
         self.ns = {'ns': 'http://www.uniovi.es'}
 
-        # Dimensiones del lienzo SVG
-        self.ancho_svg = 500
-        self.alto_svg = 350
-        self.margen_x = 30
-        self.margen_superior = 20
-        self.margen_inferior = 150  # Espacio para los textos verticales
+        self.ancho = 1400
+        self.alto = 650
+        self.margen_izquierdo = 75
+        self.margen_derecho = 30
+        self.zona_superior = 210
+        self.zona_inferior = 105
+        self.altitud_maxima = 900
+        self.altitud_minima = 0
+
+        self.iconos = {
+            'primera': '../multimedia/iconosAltimetria/summit-1.svg',
+            'segunda': '../multimedia/iconosAltimetria/summit-2.svg',
+            'tercera': '../multimedia/iconosAltimetria/summit-3.svg',
+            'sprint': '../multimedia/iconosAltimetria/sprint.svg',
+            'meta': '../multimedia/iconosAltimetria/arrival.svg'
+        }
+
+        # Los nombres de los puertos no están guardados en elementos <nombre>
+        # del XML; se corresponden con los comentarios y datos de los hitos.
+        self.nombres_hitos = {
+            '40.5': 'Puerto de la Serratella',
+            '66.2': 'Coll de la Bandereta',
+            '120.1': 'Sprint intermedio',
+            '129': 'Alto del Desierto de las Palmas',
+            '157': 'Puerto El Bartolo'
+        }
 
     def cargar_xml(self):
-        """Carga el documento XML y devuelve la raíz del árbol DOM."""
+        """Carga el XML y devuelve la raíz del árbol DOM."""
         try:
             arbol = ET.parse(self.entrada_xml)
             return arbol.getroot()
-        except IOError:
-            print(f"Error: No se encuentra el archivo {self.entrada_xml}")
-            sys.exit(1)
-        except ET.ParseError as e:
-            print(f"Error procesando el archivo XML {self.entrada_xml}: {e}")
+        except (OSError, ET.ParseError) as error:
+            print(f'Error al leer {self.entrada_xml}: {error}')
             sys.exit(1)
 
-    def _obtener_texto(self, nodo, expresion_xpath):
-        """Extrae el texto mediante una expresión XPath."""
-        elem = nodo.find(expresion_xpath, self.ns)
-        return elem.text.strip() if elem is not None and elem.text else ""
+    def obtener_texto(self, nodo, expresion_xpath, predeterminado=''):
+        """Obtiene el texto de un elemento mediante XPath."""
+        elemento = nodo.find(expresion_xpath, self.ns)
+        if elemento is not None and elemento.text:
+            return elemento.text.strip()
+        return predeterminado
 
-    def extraer_puntos(self, raiz):
-        """Extrae todos los puntos de la etapa con altitud y nombre."""
+    def obtener_numero(self, nodo, expresion_xpath, predeterminado=0.0):
+        """Obtiene un valor numérico mediante XPath."""
+        texto = self.obtener_texto(nodo, expresion_xpath)
+        return float(texto) if texto else predeterminado
+
+    def extraer_datos_generales(self, raiz):
+        """Extrae salida, meta, longitud y desnivel mediante XPath."""
+        return {
+            'salida': self.obtener_texto(raiz, 'ns:ciudadInicio', 'Salida'),
+            'meta': self.obtener_texto(raiz, 'ns:ciudadFinal', 'Meta'),
+            'longitud': self.obtener_numero(raiz, 'ns:longitud', 0),
+            'desnivel': self.obtener_numero(raiz, 'ns:desnivel', 0)
+        }
+
+    def extraer_puntos_perfil(self, raiz):
+        """Extrae los puntos anónimos ordenados por distancia mediante XPath."""
         puntos = []
+        longitud = self.obtener_numero(raiz, 'ns:longitud', 0)
+        nodos = raiz.findall('ns:puntosAnonimos/ns:puntoAnonimo', self.ns)
 
-        # 1. Inicio
-        coord_inicio = raiz.find('ns:coordenadasInicio/ns:coordenadas', self.ns)
-        if coord_inicio is not None:
-            alt = self._obtener_texto(coord_inicio, 'ns:altitud')
-            if alt:
-                puntos.append({'altitud': float(alt), 'nombre': 'Inicio'})
+        for nodo in nodos:
+            distancia = self.obtener_numero(nodo, 'ns:distanciaASalida')
+            # El XML incluye un último punto a 178,5 km, aunque la longitud
+            # oficial indicada para esta etapa es de 178 km.
+            if distancia > longitud:
+                continue
+            puntos.append({
+                'distancia': distancia,
+                'altitud': self.obtener_numero(nodo, 'ns:coordenadas/ns:altitud'),
+                'nombre': self.obtener_texto(nodo, 'ns:nombre')
+            })
 
-        # 2. Hitos (Puertos, Sprints, etc.)
-        hitos = raiz.findall('ns:hitos/*', self.ns)
-        for hito in hitos:
-            coord_nodo = hito.find('ns:coordenadas', self.ns)
-            if coord_nodo is not None:
-                alt = self._obtener_texto(coord_nodo, 'ns:altitud')
-                nombre = self._obtener_texto(hito, 'ns:nombre')
-                if alt:
-                    puntos.append({'altitud': float(alt), 'nombre': nombre})
-
-        # 3. Puntos Anónimos
-        puntos_anonimos = raiz.findall('ns:puntosAnonimos/ns:puntoAnonimo', self.ns)
-        for pa in puntos_anonimos:
-            coord_nodo = pa.find('ns:coordenadas', self.ns)
-            if coord_nodo is not None:
-                alt = self._obtener_texto(coord_nodo, 'ns:altitud')
-                nombre = self._obtener_texto(pa, 'ns:nombre')
-                if alt:
-                    puntos.append({'altitud': float(alt), 'nombre': nombre})
-
-        # 4. Meta / Final
-        coord_final = raiz.find('ns:coordenadasFinal/ns:coordenadas', self.ns)
-        if coord_final is not None:
-            alt = self._obtener_texto(coord_final, 'ns:altitud')
-            if alt:
-                puntos.append({'altitud': float(alt), 'nombre': 'Final'})
-
+        puntos.sort(key=lambda punto: punto['distancia'])
         return puntos
 
-    def generar_svg(self):
-        """Genera el código SVG con el estilo exacto de la plantilla."""
-        raiz = self.cargar_xml()
-        puntos = self.extraer_puntos(raiz)
+    def extraer_hitos(self, raiz):
+        """Extrae los hitos, sus distancias, altitudes, nombres e iconos."""
+        hitos = []
+        for nodo in raiz.findall('ns:hitos/*', self.ns):
+            distancia = self.obtener_numero(nodo, 'ns:distanciaASalida')
+            altitud = self.obtener_numero(nodo, 'ns:coordenadas/ns:altitud')
+            clave = str(distancia).rstrip('0').rstrip('.') if '.' in str(distancia) else str(distancia)
+            nombre = self.nombres_hitos.get(clave, 'Hito')
 
-        if not puntos:
-            print("No se encontraron puntos en el XML.")
-            return
+            if nodo.tag.endswith('sprintIntermedio'):
+                tipo = 'sprint'
+            else:
+                categoria = self.obtener_texto(nodo, 'ns:categoriaPuertoMontaña')
+                tipo = categoria if categoria in ('primera', 'segunda', 'tercera') else 'segunda'
 
-        max_alt = max(p['altitud'] for p in puntos) or 1.0
-        min_alt = min(p['altitud'] for p in puntos)
+            hitos.append({
+                'distancia': distancia,
+                'altitud': altitud,
+                'nombre': nombre,
+                'icono': self.iconos[tipo]
+            })
+        return hitos
 
-        ancho_util = self.ancho_svg - (2 * self.margen_x)
-        alto_util = self.alto_svg - self.margen_superior - self.margen_inferior
-        y_suelo = self.alto_svg - self.margen_inferior
+    def x_svg(self, distancia, longitud):
+        """Convierte kilómetros en coordenada X del SVG."""
+        ancho_util = self.ancho - self.margen_izquierdo - self.margen_derecho
+        return self.margen_izquierdo + (distancia / longitud) * ancho_util
 
-        num_puntos = len(puntos)
-        paso_x = ancho_util / (num_puntos - 1) if num_puntos > 1 else ancho_util
+    def y_svg(self, altitud):
+        """Convierte metros de altitud en coordenada Y del SVG."""
+        alto_util = self.alto - self.zona_superior - self.zona_inferior
+        return self.zona_superior + (self.altitud_maxima - altitud) / (self.altitud_maxima - self.altitud_minima) * alto_util
 
-        # Mapear coordenadas a píxeles
-        puntos_px = []
-        for i, p in enumerate(puntos):
-            x_px = self.margen_x + (i * paso_x)
-            # Escalar altitud
-            y_px = y_suelo - ((p['altitud'] - min_alt) / (max_alt - min_alt if max_alt != min_alt else 1)) * alto_util
-            puntos_px.append((x_px, y_px, p['nombre']))
-
-        # Trazado de la polínea (Perfil + Línea base)
-        coordenadas_linea = [f"{x:.1f},{y:.1f}" for x, y, _ in puntos_px]
-        # Cerramos la polínea hacia la esquina inferior derecha e izquierda para hacer la base
-        coordenadas_linea.append(f"{puntos_px[-1][0]:.1f},{y_suelo:.1f}")
-        coordenadas_linea.append(f"{puntos_px[0][0]:.1f},{y_suelo:.1f}")
-        coordenadas_linea.append(f"{puntos_px[0][0]:.1f},{puntos_px[0][1]:.1f}")
-
-        lineas_svg = [
+    def escribir_svg(self, datos, puntos, hitos):
+        """Escribe el SVG con perfil, escalas, nombres e iconos."""
+        longitud = datos['longitud']
+        x_inicio = self.x_svg(0, longitud)
+        x_final = self.x_svg(longitud, longitud)
+        y_base = self.y_svg(0)
+        lineas = [
             '<?xml version="1.0" encoding="UTF-8"?>',
-            f'<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="{self.ancho_svg}" height="{self.alto_svg}">',
-            f'  <polyline points="{" ".join(coordenadas_linea)}" stroke="red" stroke-width="3" fill="none" />'
+            '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" ',
+            f'width="{self.ancho}" height="{self.alto}" viewBox="0 0 {self.ancho} {self.alto}">',
+            '<rect width="100%" height="100%" fill="white"/>',
+            '<g font-family="Arial, sans-serif" fill="#222">'
         ]
 
-        # Textos verticales debajo del eje base
-        for x, _, nombre in puntos_px:
-            if nombre:
-                lineas_svg.append(
-                    f'  <text x="{x:.1f}" y="{y_suelo + 10:.1f}" font-family="sans-serif" font-size="12" '
-                    f'transform="rotate(90 {x:.1f} {y_suelo + 10:.1f})">{nombre}</text>'
-                )
+        # Cuadrícula y escala vertical (metros).
+        for altitud in range(0, self.altitud_maxima + 1, 100):
+            y = self.y_svg(altitud)
+            lineas.append(f'<line x1="{x_inicio}" y1="{y:.1f}" x2="{x_final}" y2="{y:.1f}" stroke="#d5d5d5" stroke-dasharray="5,5"/>')
+            lineas.append(f'<text x="{self.margen_izquierdo - 12}" y="{y + 4:.1f}" text-anchor="end" font-size="12">{altitud} m</text>')
 
-        lineas_svg.append('</svg>')
+        # Escala horizontal (kilómetros).
+        paso = 10
+        for distancia in range(0, int(longitud) + 1, paso):
+            x = self.x_svg(distancia, longitud)
+            lineas.append(f'<line x1="{x:.1f}" y1="{self.zona_superior}" x2="{x:.1f}" y2="{y_base:.1f}" stroke="#eeeeee"/>')
+            lineas.append(f'<text x="{x:.1f}" y="{y_base + 22:.1f}" text-anchor="middle" font-size="11">{distancia}</text>')
+        lineas.append(f'<text x="{x_final:.1f}" y="{y_base + 22:.1f}" text-anchor="middle" font-size="11">{longitud:g}</text>')
+        lineas.append(f'<text x="{(x_inicio + x_final) / 2:.1f}" y="{y_base + 43:.1f}" text-anchor="middle" font-size="12">Distancia (km)</text>')
 
-        with open(self.salida_svg, 'w', encoding='utf-8') as f:
-            f.write('\n'.join(lineas_svg))
+        # Polilínea cerrada y rellena de rojo.
+        coordenadas = [f'{self.x_svg(p["distancia"], longitud):.1f},{self.y_svg(p["altitud"]):.1f}' for p in puntos]
+        coordenadas.extend([f'{x_final:.1f},{y_base:.1f}', f'{x_inicio:.1f},{y_base:.1f}'])
+        lineas.append(f'<polyline points="{" ".join(coordenadas)}" fill="#e74c3c" fill-opacity="0.72" stroke="#c62828" stroke-width="2.5"/>')
 
-        print(f"Archivo SVG simplificado generado correctamente: {self.salida_svg}")
+        # Salida y meta.
+        lineas.append(f'<text x="{x_inicio:.1f}" y="{self.zona_superior - 12}" font-size="14" font-weight="bold">{escape(datos["salida"])}</text>')
+        lineas.append(f'<text x="{x_final:.1f}" y="{self.zona_superior - 12}" text-anchor="end" font-size="14" font-weight="bold">{escape(datos["meta"])}</text>')
 
-def main():
-    conversor = Xml2Altimetria('etapaEsquema.xml', 'altimetria.svg')
-    conversor.generar_svg()
+        # Hitos: línea vertical, icono y nombre vertical.
+        for hito in hitos:
+            x = self.x_svg(hito['distancia'], longitud)
+            y = self.y_svg(hito['altitud'])
+            lineas.append(f'<line x1="{x:.1f}" y1="{self.zona_superior - 5}" x2="{x:.1f}" y2="{y:.1f}" stroke="#777" stroke-dasharray="3,3"/>')
+            lineas.append(f'<image x="{x - 15:.1f}" y="{self.zona_superior - 42}" width="30" height="30" href="{hito["icono"]}" xlink:href="{hito["icono"]}"/>')
+            etiqueta = f'{hito["nombre"]} / {hito["altitud"]:g} m'
+            lineas.append(f'<text x="{x:.1f}" y="{self.zona_superior - 50}" font-size="12" text-anchor="start" transform="rotate(-90 {x:.1f} {self.zona_superior - 50})">{escape(etiqueta)}</text>')
+
+        # Puntos anónimos que sí tienen nombre.
+        for punto in puntos:
+            coincide_con_hito = any(abs(punto['distancia'] - hito['distancia']) < 0.5 for hito in hitos)
+            es_salida_o_meta = punto['nombre'] in (datos['salida'], datos['meta'])
+            if punto['nombre'] and not coincide_con_hito and not es_salida_o_meta:
+                x = self.x_svg(punto['distancia'], longitud)
+                etiqueta = f'{punto["nombre"]} / {punto["altitud"]:g} m'
+                lineas.append(f'<line x1="{x:.1f}" y1="{self.zona_superior}" x2="{x:.1f}" y2="{self.y_svg(punto["altitud"]):.1f}" stroke="#999" stroke-dasharray="2,4"/>')
+                lineas.append(f'<text x="{x:.1f}" y="{self.zona_superior - 50}" font-size="11" text-anchor="start" transform="rotate(-90 {x:.1f} {self.zona_superior - 50})">{escape(etiqueta)}</text>')
+
+        lineas.append(f'<text x="{self.ancho / 2:.1f}" y="{self.alto - 18}" text-anchor="middle" font-size="16" font-weight="bold">Desnivel positivo: {datos["desnivel"]:g} m</text>')
+        lineas.extend(['</g>', '</svg>'])
+
+        with open(self.salida_svg, 'w', encoding='utf-8') as archivo:
+            archivo.write('\n'.join(lineas))
+
+    def generar_svg(self):
+        """Coordina la lectura del XML y la generación del SVG."""
+        raiz = self.cargar_xml()
+        datos = self.extraer_datos_generales(raiz)
+        puntos = self.extraer_puntos_perfil(raiz)
+        hitos = self.extraer_hitos(raiz)
+
+        if not puntos or datos['longitud'] <= 0:
+            print('No hay datos suficientes para generar la altimetría.')
+            return
+
+        self.escribir_svg(datos, puntos, hitos)
+        print(f'Archivo SVG generado correctamente: {self.salida_svg}')
+
 
 if __name__ == '__main__':
-    main()
+    conversor = Xml2Altimetria('etapaEsquema.xml', 'altimetria.svg')
+    conversor.generar_svg()
