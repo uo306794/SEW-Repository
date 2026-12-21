@@ -57,7 +57,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 5px;
+    padding: 10px;
 }
 
 /* Especificidad: 001 */
@@ -105,6 +105,12 @@ header>button {
     display: none;
 }
 
+/* Especificidad: 002 */
+header>nav {
+    display: flex;
+    gap: 0.5em;
+}
+
 /* Adaptación para tabletas */
 @media screen and (max-width: 1024px) {
 
@@ -125,6 +131,7 @@ header>button {
     /* Especificidad: 002 */
     header>nav {
         display: none;
+        text-align: center;  
     }
 }
 
@@ -184,6 +191,7 @@ header {
 /* Especificidad: 011 */
 nav[aria-label="migas"] {
     grid-area: migas;
+    margin:0.5em;
 }
 
 /* Especificidad: 001 */
